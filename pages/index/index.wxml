@@ -1,0 +1,65 @@
+<view class="container">
+  <!-- 顶部横幅 -->
+  <view class="banner">
+    <swiper indicator-dots autoplay circular indicator-active-color="#fff">
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <image src="{{item.image}}" mode="aspectFill" class="banner-img"/>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 分类导航 -->
+  <view class="category-section">
+    <view class="section-title"> Categories </view>
+    <view class="category-grid">
+      <view 
+        class="category-item" 
+        wx:for="{{categories}}" 
+        wx:key="id"
+        bindtap="goCategory"
+        data-id="{{item.id}}"
+        data-name="{{item.name}}"
+      >
+        <view class="category-icon">{{item.icon}}</view>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 热门推荐 -->
+  <view class="hot-section">
+    <view class="section-header">
+      <text class="section-title">Trending Now</text>
+      <text class="view-all" bindtap="goList">View all</text>
+    </view>
+    <scroll-view class="hot-scroll" scroll-x>
+      <view 
+        class="product-card" 
+        wx:for="{{products}}" 
+        wx:key="id"
+        bindtap="goProduct"
+        data-id="{{item.id}}"
+      >
+        <image src="{{item.image}}" mode="aspectFill" class="product-img"/>
+        <view class="product-tag" wx:if="{{item.tag}}">{{item.tag}}</view>
+        <view class="product-info">
+          <text class="product-name">{{item.name}}</text>
+          <view class="product-rating">
+            <text class="stars">★★★★★</text>
+            <text class="reviews">({{item.reviews}})</text>
+          </view>
+          <view class="product-price">
+            <text class="price">¥{{item.price}}</text>
+            <text class="original-price">¥{{item.originalPrice}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 优惠提示 -->
+  <view class="notice-bar">
+    <text class="notice-icon">🔥</text>
+    <text class="notice-text">30% OFF AUTO APPLIED</text>
+  </view>
+</view>

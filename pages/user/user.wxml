@@ -1,0 +1,64 @@
+<view class="container">
+  <!-- 用户信息头部 -->
+  <view class="user-header">
+    <view class="user-avatar">
+      <text class="avatar-icon">👤</text>
+    </view>
+    <view class="user-info">
+      <text class="user-name" wx:if="{{isLoggedIn}}">User</text>
+      <button class="login-btn" wx:else bindtap="login">登录/注册</button>
+    </view>
+  </view>
+
+  <!-- 订单状态 -->
+  <view class="order-section">
+    <view class="section-title">我的订单</view>
+    <view class="order-status">
+      <view class="status-item" bindtap="goOrder" data-status="pending">
+        <text class="status-icon">⏰</text>
+        <text class="status-name">待付款</text>
+      </view>
+      <view class="status-item" bindtap="goOrder" data-status="paid">
+        <text class="status-icon">📦</text>
+        <text class="status-name">待发货</text>
+      </view>
+      <view class="status-item" bindtap="goOrder" data-status="shipped">
+        <text class="status-icon">🚚</text>
+        <text class="status-name">待收货</text>
+      </view>
+      <view class="status-item" bindtap="goOrder" data-status="completed">
+        <text class="status-icon">✅</text>
+        <text class="status-name">已完成</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 菜单列表 -->
+  <view class="menu-list">
+    <view class="menu-item" bindtap="goPage" data-page="address">
+      <text class="menu-icon">📍</text>
+      <text class="menu-name">收货地址</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goPage" data-page="coupon">
+      <text class="menu-icon">🎫</text>
+      <text class="menu-name">优惠券</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goPage" data-page="favorites">
+      <text class="menu-icon">❤️</text>
+      <text class="menu-name">收藏夹</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goPage" data-page="history">
+      <text class="menu-icon">📜</text>
+      <text class="menu-name">浏览历史</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goPage" data-page="settings">
+      <text class="menu-icon">⚙️</text>
+      <text class="menu-name">设置</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+</view>

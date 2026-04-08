@@ -1,0 +1,44 @@
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <icon type="search" size="16" color="#999"/>
+    <input placeholder="搜索商品" placeholder-class="search-placeholder"/>
+  </view>
+
+  <!-- 分类列表 -->
+  <view class="category-list">
+    <view 
+      class="category-item {{activeId === item.id ? 'active' : ''}}"
+      wx:for="{{categories}}"
+      wx:key="id"
+      bindtap="switchCategory"
+      data-id="{{item.id}}"
+    >
+      <text>{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="product-grid">
+    <view 
+      class="product-card"
+      wx:for="{{products}}"
+      wx:key="id"
+      bindtap="goDetail"
+      data-id="{{item.id}}"
+    >
+      <image src="{{item.image}}" mode="aspectFill" class="product-img"/>
+      <view class="product-info">
+        <text class="product-name">{{item.name}}</text>
+        <view class="product-rating">
+          <text class="stars">★★★★★</text>
+          <text class="reviews">({{item.reviews}})</text>
+        </view>
+        <view class="product-price">
+          <text class="price">¥{{item.price}}</text>
+          <text class="original-price">¥{{item.originalPrice}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,75 @@
+<view class="container">
+  <!-- 商品图片轮播 -->
+  <swiper class="product-swiper" indicator-dots circular bindchange="onImageChange">
+    <swiper-item wx:for="{{product.images}}" wx:key="index">
+      <image src="{{item}}" mode="aspectFill" class="product-image" bindtap="previewImage" data-index="{{index}}"/>
+    </swiper-item>
+  </swiper>
+  
+  <!-- 优惠标签 -->
+  <view class="tag" wx:if="{{product.tag}}">{{product.tag}}</view>
+
+  <!-- 价格区域 -->
+  <view class="price-section">
+    <text class="current-price">¥{{product.price}}</text>
+    <text class="original-price">¥{{product.originalPrice}}</text>
+  </view>
+
+  <!-- 商品名称和评分 -->
+  <view class="product-info">
+    <text class="product-name">{{product.name}}</text>
+    <view class="rating">
+      <text class="stars">★★★★★</text>
+      <text class="rating-score">{{product.rating}}</text>
+      <text class="reviews">({{product.reviews}} reviews)</text>
+    </view>
+  </view>
+
+  <!-- 商品描述 -->
+  <view class="description-section">
+    <view class="section-title">Description</view>
+    <text class="description">{{product.description}}</text>
+  </view>
+
+  <!-- 商品选项 -->
+  <view class="options-section">
+    <view class="option-item" wx:for="{{product.options}}" wx:key="name">
+      <view class="option-name">{{item.name}}</view>
+      <view class="option-values">
+        <text 
+          wx:for="{{item.values}}" 
+          wx:for-item="value" 
+          wx:key="*this"
+          class="option-value {{product.selectedOptions[item.name] === value ? 'active' : ''}}"
+          bindtap="selectOption"
+          data-name="{{item.name}}"
+          data-value="{{value}}"
+        >{{value}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数量选择 -->
+  <view class="quantity-section">
+    <text class="quantity-label">Quantity</text>
+    <view class="quantity-control">
+      <text class="qty-btn" bindtap="decreaseQuantity">-</text>
+      <text class="qty-value">{{quantity}}</text>
+      <text class="qty-btn" bindtap="increaseQuantity">+</text>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar">
+    <view class="action-icon">
+      <text>💬</text>
+      <text class="icon-text">客服</text>
+    </view>
+    <view class="action-icon">
+      <text>❤️</text>
+      <text class="icon-text">收藏</text>
+    </view>
+    <button class="add-cart-btn" bindtap="addToCart">加入购物车</button>
+    <button class="buy-btn" bindtap="buyNow">立即购买</button>
+  </view>
+</view>
