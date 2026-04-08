@@ -1,0 +1,13 @@
+<view class="container">
+  <view class="fav-list">
+    <view class="fav-item" wx:for="{{favorites}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <image src="{{item.image}}" class="fav-img"/>
+      <view class="fav-info">
+        <text class="fav-name">{{item.name}}</text>
+        <text class="fav-price">¥{{item.price}}</text>
+      </view>
+      <text class="remove-btn" catchtap="removeFavorite" data-id="{{item.id}}">✕</text>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{favorites.length === 0}}">暂无收藏</view>
+</view>

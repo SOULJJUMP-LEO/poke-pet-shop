@@ -4,8 +4,12 @@
     "pages/category/category",
     "pages/cart/cart",
     "pages/user/user",
+    "pages/order/list",
     "pages/product/detail",
-    "pages/product/list"
+    "pages/product/list",
+    "pages/coupon/list",
+    "pages/favorite/list",
+    "pages/address/list"
   ],
   "window": {
     "backgroundTextStyle": "light",

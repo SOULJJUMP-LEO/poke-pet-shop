@@ -2,19 +2,53 @@
   <!-- 用户信息头部 -->
   <view class="user-header">
     <view class="user-avatar">
-      <text class="avatar-icon">👤</text>
+      <image wx:if="{{userInfo && userInfo.avatar}}" src="{{userInfo.avatar}}" class="avatar-img"/>
+      <text wx:else class="avatar-icon">👤</text>
     </view>
     <view class="user-info">
-      <text class="user-name" wx:if="{{isLoggedIn}}">User</text>
+      <text class="user-name" wx:if="{{isLoggedIn}}">{{userInfo.nickname || '用户'}}</text>
+      <view class="vip-badge" wx:if="{{isLoggedIn}}">{{vipName}}</view>
       <button class="login-btn" wx:else bindtap="login">登录/注册</button>
+    </view>
+  </view>
+
+  <!-- 会员权益 -->
+  <view class="vip-section" wx:if="{{isLoggedIn && vipLevel > 0}}">
+    <view class="vip-title">会员权益</view>
+    <view class="vip-benefits">
+      <view class="benefit-item" wx:for="{{vipBenefits}}" wx:key="title">
+        <text class="benefit-icon">{{item.icon}}</text>
+        <text class="benefit-title">{{item.title}}</text>
+        <text class="benefit-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数据统计 -->
+  <view class="stats-section">
+    <view class="stat-item">
+      <text class="stat-value">{{stats.coupons}}</text>
+      <text class="stat-label">优惠券</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{stats.points}}</text>
+      <text class="stat-label">积分</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{stats.following}}</text>
+      <text class="stat-label">关注</text>
     </view>
   </view>
 
   <!-- 订单状态 -->
   <view class="order-section">
-    <view class="section-title">我的订单</view>
+    <view class="section-header">
+      <text class="section-title">我的订单</text>
+      <text class="section-more" bindtap="goOrder">全部订单 ›</text>
+    </view>
     <view class="order-status">
       <view class="status-item" bindtap="goOrder" data-status="pending">
+        <view class="status-badge" wx:if="{{pendingCount > 0}}">{{pendingCount}}</view>
         <text class="status-icon">⏰</text>
         <text class="status-name">待付款</text>
       </view>
@@ -35,30 +69,13 @@
 
   <!-- 菜单列表 -->
   <view class="menu-list">
-    <view class="menu-item" bindtap="goPage" data-page="address">
-      <text class="menu-icon">📍</text>
-      <text class="menu-name">收货地址</text>
-      <text class="menu-arrow">›</text>
-    </view>
-    <view class="menu-item" bindtap="goPage" data-page="coupon">
-      <text class="menu-icon">🎫</text>
-      <text class="menu-name">优惠券</text>
-      <text class="menu-arrow">›</text>
-    </view>
-    <view class="menu-item" bindtap="goPage" data-page="favorites">
-      <text class="menu-icon">❤️</text>
-      <text class="menu-name">收藏夹</text>
-      <text class="menu-arrow">›</text>
-    </view>
-    <view class="menu-item" bindtap="goPage" data-page="history">
-      <text class="menu-icon">📜</text>
-      <text class="menu-name">浏览历史</text>
-      <text class="menu-arrow">›</text>
-    </view>
-    <view class="menu-item" bindtap="goPage" data-page="settings">
-      <text class="menu-icon">⚙️</text>
-      <text class="menu-name">设置</text>
+    <view class="menu-item" wx:for="{{menuItems}}" wx:key="title" bindtap="goMenuItem" data-path="{{item.path}}">
+      <text class="menu-icon">{{item.icon}}</text>
+      <text class="menu-name">{{item.title}}</text>
       <text class="menu-arrow">›</text>
     </view>
   </view>
+
+  <!-- 退出登录 -->
+  <button class="logout-btn" wx:if="{{isLoggedIn}}" bindtap="logout">退出登录</button>
 </view>

@@ -1,0 +1,19 @@
+<view class="container">
+  <view class="address-list">
+    <view class="address-item" wx:for="{{addresses}}" wx:key="id">
+      <view class="address-info">
+        <view class="address-header">
+          <text class="name">{{item.name}}</text>
+          <text class="phone">{{item.phone}}</text>
+          <text class="default-tag" wx:if="{{item.isDefault}}">默认</text>
+        </view>
+        <text class="address-detail">{{item.province}}{{item.city}}{{item.district}}{{item.detail}}</text>
+      </view>
+      <view class="address-actions">
+        <text class="action-btn" bindtap="setDefault" data-id="{{item.id}}">设为默认</text>
+        <text class="action-btn delete" bindtap="deleteAddress" data-id="{{item.id}}">删除</text>
+      </view>
+    </view>
+  </view>
+  <button class="add-btn" bindtap="addAddress">+ 新建收货地址</button>
+</view>

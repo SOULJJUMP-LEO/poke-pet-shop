@@ -1,0 +1,58 @@
+.container { background-color: #f8f8f8; min-height: 100vh; padding: 20rpx; }
+
+.address-list { display: flex; flex-direction: column; gap: 20rpx; }
+
+.address-item {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+}
+
+.address-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.name { font-size: 30rpx; font-weight: 600; color: #333; }
+.phone { font-size: 28rpx; color: #666; margin-left: 20rpx; }
+.default-tag {
+  background: #FF6B6B;
+  color: #fff;
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 4rpx;
+  margin-left: 20rpx;
+}
+
+.address-detail {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+.address-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.action-btn {
+  font-size: 24rpx;
+  color: #666;
+  margin-left: 30rpx;
+}
+
+.action-btn.delete { color: #FF6B6B; }
+
+.add-btn {
+  margin-top: 40rpx;
+  background: #FF6B6B;
+  color: #fff;
+  font-size: 28rpx;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  border: none;
+}

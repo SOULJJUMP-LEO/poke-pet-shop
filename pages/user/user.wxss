@@ -1,12 +1,13 @@
 .container {
   background-color: #f8f8f8;
   min-height: 100vh;
+  padding-bottom: 40rpx;
 }
 
 /* User Header */
 .user-header {
   background: linear-gradient(135deg, #FF6B6B, #FF8E53);
-  padding: 60rpx 30rpx 40rpx;
+  padding: 60rpx 40rpx 40rpx;
   display: flex;
   align-items: center;
 }
@@ -14,12 +15,17 @@
 .user-avatar {
   width: 120rpx;
   height: 120rpx;
-  background: #fff;
   border-radius: 50%;
+  background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 30rpx;
+  overflow: hidden;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
 }
 
 .avatar-icon {
@@ -27,36 +33,131 @@
 }
 
 .user-info {
-  flex: 1;
+  margin-left: 30rpx;
 }
 
 .user-name {
-  font-size: 32rpx;
+  font-size: 36rpx;
   color: #fff;
   font-weight: 600;
+  display: block;
+}
+
+.vip-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.3);
+  color: #fff;
+  font-size: 22rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 20rpx;
+  margin-top: 10rpx;
 }
 
 .login-btn {
   background: #fff;
   color: #FF6B6B;
-  font-size: 26rpx;
-  padding: 12rpx 32rpx;
-  border-radius: 30rpx;
+  font-size: 28rpx;
+  padding: 16rpx 40rpx;
+  border-radius: 40rpx;
   border: none;
+}
+
+/* VIP Section */
+.vip-section {
+  background: #fff;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  padding: 30rpx;
+}
+
+.vip-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.vip-benefits {
+  display: flex;
+  justify-content: space-between;
+}
+
+.benefit-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 25%;
+}
+
+.benefit-icon {
+  font-size: 40rpx;
+  margin-bottom: 8rpx;
+}
+
+.benefit-title {
+  font-size: 24rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.benefit-desc {
+  font-size: 20rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+/* Stats Section */
+.stats-section {
+  background: #fff;
+  margin: 0 20rpx 20rpx;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  display: flex;
+  justify-content: space-around;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 40rpx;
+  color: #FF6B6B;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
 }
 
 /* Order Section */
 .order-section {
   background: #fff;
-  margin: 20rpx 0;
+  margin: 0 20rpx 20rpx;
+  border-radius: 16rpx;
   padding: 30rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
 }
 
 .section-title {
   font-size: 28rpx;
   font-weight: 600;
   color: #333;
-  margin-bottom: 30rpx;
+}
+
+.section-more {
+  font-size: 24rpx;
+  color: #999;
 }
 
 .order-status {
@@ -68,29 +169,47 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  position: relative;
+}
+
+.status-badge {
+  position: absolute;
+  top: -10rpx;
+  right: 10rpx;
+  background: #FF6B6B;
+  color: #fff;
+  font-size: 20rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .status-icon {
-  font-size: 48rpx;
-  margin-bottom: 10rpx;
+  font-size: 44rpx;
 }
 
 .status-name {
   font-size: 24rpx;
   color: #666;
+  margin-top: 8rpx;
 }
 
 /* Menu List */
 .menu-list {
   background: #fff;
-  margin-top: 20rpx;
+  margin: 0 20rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
 }
 
 .menu-item {
   display: flex;
   align-items: center;
   padding: 30rpx;
-  border-bottom: 1rpx solid #f0f0f0;
+  border-bottom: 1rpx solid #f5f5f5;
 }
 
 .menu-item:last-child {
@@ -109,6 +228,17 @@
 }
 
 .menu-arrow {
-  font-size: 32rpx;
   color: #ccc;
+  font-size: 32rpx;
+}
+
+/* Logout Button */
+.logout-btn {
+  margin: 40rpx 20rpx 0;
+  background: #fff;
+  color: #666;
+  font-size: 28rpx;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  border: 1rpx solid #ddd;
 }
